@@ -16,7 +16,7 @@ public class PhysicsManager : MonoBehaviour
     }
 
     // Update is called once per frame
-    void Update()
+    void LateUpdate()
     {
         for (int i = 0; i < allObjects.Count - 1; i++)
         {
@@ -43,5 +43,10 @@ public class PhysicsManager : MonoBehaviour
                 }
             }
         }
+    }
+    public void RegisterObject(IPhysical obj)
+    {
+        if (!allObjects.Contains(obj))
+            allObjects.Add(obj);
     }
 }
